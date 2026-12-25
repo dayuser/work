@@ -1,0 +1,11 @@
+Prefect 3.9.9 | Python 3.12 | synthetic local execution
+Exit code: 0
+
+PASS | missing config -> Failed, zero writes
+PASS | readback unavailable -> Failed, committed row retained
+PASS | readback recovery -> verified, no duplicate
+PASS | lost write response -> automatic task retry recovers one row
+PASS | entire flow replay -> still exactly one row
+
+Acceptance flow: Completed
+Caveat: local ephemeral Prefect event emitter reported errors. The five assertions and terminal child/parent states passed; event delivery and Prefect Cloud deployment of this particular script remain unverified. No real Notion, model, or search API was called.
