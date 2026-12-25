@@ -8,4 +8,10 @@ PASS | lost write response -> automatic task retry recovers one row
 PASS | entire flow replay -> still exactly one row
 
 Acceptance flow: Completed
-Caveat: local ephemeral Prefect event emitter reported errors. The five assertions and terminal child/parent states passed; event delivery and Prefect Cloud deployment of this particular script remain unverified. No real Notion, model, or search API was called.
+Caveat: local ephemeral Prefect event emitter reported errors. The five assertions and terminal child/parent states passed; event delivery in the local sandbox was not verified. No real Notion, model, or search API was called.
+
+Prefect Cloud managed execution (2026-12-25 UTC)
+Exit code: 0; parent flow Completed; all five assertions PASS.
+Expected two fault-injected child flows Failed, recovery/retry/replay child flows Completed.
+Remote runtime cloned this repository and installed requirements successfully.
+No production services or personal data accessed; no recurring schedule created.
