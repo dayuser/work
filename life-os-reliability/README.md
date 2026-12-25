@@ -32,7 +32,7 @@ only that repository via the documented GitHub integration. Keep real API keys
 in secret storage, never commit them.
 
 ```sh
-uvx prefect-cloud deploy life-os-reliability/flow.py:run_acceptance --from dayuser/work --name life_os_acceptance --with-requirements life-os-reliability/requirements.txt
+uvx prefect-cloud deploy life-os-reliability/flow.py:run_acceptance --from https://github.com/dayuser/work/tree/master --name life_os_acceptance --with-requirements life-os-reliability/requirements.txt --with-python 3.12
 ```
 
 The acceptance database is temporary and exists only for one test execution.
