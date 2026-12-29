@@ -1,0 +1,7 @@
+# HK minute bar pilot
+
+Purpose: private, personal research; never trading or redistribution. Collect 1-minute unadjusted source OHLCV and raw turnover; timezone Asia/Hong_Kong, explicit source and acquisition time. SQLite unique key is symbol, timestamp, source and adjustment. No credentials or actual data are in this project.
+
+`python -m unittest -v test_collector` runs synthetic acceptance cases. `python collector.py --symbol 00100 --date YYYY-MM-DD --db bars.sqlite3` is a local pilot and writes only after a nonempty structurally valid response. Coverage/units are **not** automatically verified by that CLI. `flow.py:probe` is a one-shot Prefect source test for the verified full trading day Dec 28, 2026: checks continuous-session timestamp coverage but does not persist quotes. AKShare 1.20.98 returned non-JSON in the first cloud machine test, so no real data has yet been verified. Do not activate a production schedule before reconciling the actual OHLC/volume/auction conventions against a trusted daily source and selecting durable private storage.
+
+For production use: a market calendar (including holidays/half-days and auction treatment), raw vs adjusted separation, explicit volume units, daily aggregation reconciliation, idempotent overlapping backfill, strict failure and retry policy, readback from durable storage, monitoring. Prefect Serverless local files are not durable across runs. Keep data in authorized storage, not any public repository.
